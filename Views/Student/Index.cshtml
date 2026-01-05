@@ -1,0 +1,27 @@
+<h1>View Students @Html.ActionLink("Add Student","AddForm","Student")</h1>
+
+<table class="table table-striped table-hover table-bordered">
+    <thead class="table-dark">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Phone No</th>
+        <th>Email</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var student in Model)
+    {
+        <tr>
+            <td>@student.StudentId</td>
+            <td>@student.Name</td>
+            <td>@student.PhoneNo</td>
+            <td>@student.Email</td>
+            <td>@Html.ActionLink("Edit","UpdateForm",new { id = student.StudentId }) | 
+                @Html.ActionLink("Delete","DeleteForm",new { id = student.StudentId })
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

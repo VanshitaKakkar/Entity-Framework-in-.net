@@ -1,0 +1,93 @@
+@model EntityFrameMVC.Models.Entities.Student
+@{
+    Layout = "_Layout";
+}
+
+<style>
+    .form-container {
+        width: 400px;
+        margin: 30px auto;
+        padding: 25px;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        font-family: Arial, sans-serif;
+    }
+
+    .form-container h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"] {
+        width: 100%;
+        padding: 8px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+    }
+
+    input[type="checkbox"] {
+        margin-top: 8px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background-color: #4CAF50;
+        border: none;
+        color: white;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #45a049;
+    }
+</style>
+
+<div class="form-container">
+    <h1>Add New Student</h1>
+
+    @using (Html.BeginForm("AddStudent", "Student", FormMethod.Post))
+    {
+        <div class="form-group">
+            @Html.LabelFor(m => m.Name)
+            @Html.EditorFor(m => m.Name)
+            @Html.ValidationMessageFor(m=>m.Name)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.Email)
+            @Html.EditorFor(m => m.Email)
+            @Html.ValidationMessageFor(m => m.Email)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.PhoneNo)
+            @Html.EditorFor(m => m.PhoneNo)
+            @Html.ValidationMessageFor(m=>m.PhoneNo)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.IsSubscribed)
+            @Html.EditorFor(m => m.IsSubscribed)
+            @Html.ValidationMessageFor(m=>m.IsSubscribed)
+        </div>
+
+        <button type="submit">Submit</button>
+    }
+</div>

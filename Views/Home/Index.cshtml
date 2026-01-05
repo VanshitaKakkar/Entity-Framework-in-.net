@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    Layout = "_Layout";
+}
+
+<button id="btn">Click Me</button>
+<h1 id="email"></h1>
+<h2 id="name"></h2>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function () {
+
+    $("#btn").click(function () {
+        $.ajax({
+            type: "GET",
+            url: "/Home/Std",
+            dataType: "json",
+            success: function (data) {
+
+                // data is ALREADY a JavaScript object
+                $("#email").text(data.email);
+                $("#name").text(data.name);
+            },
+            error: function () {
+                alert("Error occurred");
+            }
+        });
+    });
+
+});
+</script>
